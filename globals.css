@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --color-roast: #120a06;
+  --color-bark: #1c120c;
+  --color-husk: #2a1b13;
+  --color-cream: #f4e9d8;
+  --color-oat: #bba68f;
+  --color-crema: #e0a25c;
+  --color-crema-deep: #c98743;
+  --color-line: rgb(244 233 216 / 0.12);
+  --color-berry: #f08a7a;
+  --color-leaf: #a6cf8a;
+
+  --font-display: "Cormorant Variable", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-sans: "Onest Variable", "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-sheet: sheet 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  @keyframes sheet {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-roast);
+}
+
+body {
+  background: var(--color-roast);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-crema);
+  color: var(--color-roast);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-crema);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+button,
+[role="button"],
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Корзина — нативный <dialog>, выезжающий справа. */
+dialog.sheet {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: 100%;
+  max-width: 30rem;
+}
+
+dialog.sheet[open] {
+  animation: var(--animate-sheet);
+}
+
+dialog.sheet::backdrop {
+  background: rgb(8 4 2 / 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* 3D-переворот банковской карты. */
+.card-3d {
+  perspective: 1200px;
+}
+
+.card-3d__inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card-3d.is-flipped .card-3d__inner {
+  transform: rotateY(180deg);
+}
+
+.card-3d__face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-3d__face--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+.stage-glow {
+  background:
+    radial-gradient(60% 55% at 50% 62%, rgb(224 162 92 / 0.22), transparent 70%),
+    linear-gradient(180deg, var(--color-bark), var(--color-roast));
+}
+
+.hero-glow {
+  background:
+    radial-gradient(42% 52% at 72% 48%, rgb(224 162 92 / 0.2), transparent 70%),
+    radial-gradient(40% 40% at 12% 8%, rgb(201 135 67 / 0.12), transparent 70%);
+}
+
+@media (max-width: 1023px) {
+  .hero-glow {
+    background: radial-gradient(70% 40% at 50% 74%, rgb(224 162 92 / 0.22), transparent 70%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
